@@ -1,8 +1,9 @@
-title: Just the Docs Template
-description: A starter template for a Jeykll site using the Just the Docs theme!
+title: Nexus Graph Docs
+description: Documentation for Nexus Graph - Unity Architecture Guard
 theme: just-the-docs
 
-url: https://just-the-docs.github.io
+url: "https://yourusername.github.io/nexus-graph-docs" # Change this to your actual URL if using GitHub Pages
 
 aux_links:
-  Template Repository: https://github.com/just-the-docs/just-the-docs-template
+  "Asset Store": "https://assetstore.unity.com/" # Placeholder
+  "GitHub Repo": "https://github.com/AnshSinghRajput099/Nexus-Graph---Unity-Architecture-Guard" # Inferred from context
