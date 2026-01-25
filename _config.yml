@@ -2,8 +2,9 @@ title: Nexus Graph Docs
 description: Documentation for Nexus Graph - Unity Architecture Guard
 theme: just-the-docs
 
-url: "https://yourusername.github.io/nexus-graph-docs" # Change this to your actual URL if using GitHub Pages
+url: "https://AnshSinghRajput099.github.io/nexus-graph-docs"
 
 aux_links:
-  "Asset Store": "https://assetstore.unity.com/" # Placeholder
-  "GitHub Repo": "https://github.com/AnshSinghRajput099/Nexus-Graph---Unity-Architecture-Guard" # Inferred from context
+  "Asset Store": "https://assetstore.unity.com/" # Reference your store listing when live
+  "GitHub Repo": "https://github.com/AnshSinghRajput099/Nexus-Graph---Unity-Architecture-Guard" # Main Tool Repo
+  "Edit Docs": "https://github.com/AnshSinghRajput099/nexus-graph-docs" # Docs Repo
