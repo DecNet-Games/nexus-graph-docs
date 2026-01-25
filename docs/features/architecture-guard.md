@@ -4,41 +4,46 @@ title: Architecture Guard
 parent: Features
 ---
 
-# Architecture Guard
+# 🛡️ Architecture Guard
 
-The **Architecture Guard** is the enforcement system of Nexus Graph. It ensures your Unity project adheres to defined architectural rules, preventing "spaghetti code" and violations of separation of concerns (e.g., Core logic referencing UI).
+The **Architecture Guard** is the enforcement engine that turns Nexus Graph from a "nice to have" into a "must-have".
 
-## How It Works
+## The Problem
+In standard Unity development, it is too easy to create **bad dependencies**:
+- A `PlayerController` referencing `MainMenuUI` (Core -> UI).
+- A `GameManager` referencing `Editor` scripts (Build Breaker).
+- A 5KB Prefab referencing a 4K Texture (Memory Bloat).
 
-The Guard operates in two modes:
-1. **Passive Validation**: Checks existing code on demand.
-2. **Active Protection (SaveGuard)**: Prevents violations from being committed/saved.
+## The Solution: Active Protection
 
-## Validation (Passive)
+Nexus Graph includes a **SaveGuard** system that intercepts your work efficiently.
 
-You can run a validation check at any time via the Nexus Graph Window:
+### How SaveGuard Works (Internals)
+Unlike other tools that require a "Full Project Scan" (taking minutes), SaveGuard runs **locally** on the specific asset you are modifying.
 
-1. Open **Nexus Graph** (`Tools > Nexus Graph > Open Architect Guard`).
-2. Click the **Check Rules** button in the toolbar.
-3. The results panel will display:
-   - **✅ Architecture Clean**: No violations found.
-   - **⚠️ Violations Found**: A list of broken rules (e.g., `PlayerController -> MainMenuUI : Core cannot depend on UI`).
+1. **Trigger**: You press `Ctrl + S`.
+2. **Scan**: SaveGuard extracts the dependencies of the dirty asset *in memory*.
+3. **Validate**: It compares these dependencies against your Active Rule Set.
+4. **Enforce**:
+   - **Warning Mode**: Logs a warning but allows the save.
+   - **Strict Mode**: **BLOCKS THE SAVE** and shows a dialog explaining the violation.
 
-## SaveGuard (Active)
+> **"It's like having a Senior Architect pair-programming with you 24/7."**
 
-**SaveGuard** hooks into Unity's `OnWillSaveAssets` pipeline to catch architectural violations *before* they are written to disk.
+## Configuration
 
-### Validating on Save
-When you attempt to save an asset (Script, Prefab, Scene):
-1. SaveGuard quickly scans the dependencies of the asset being saved.
-2. It checks these dependencies against the active Rule Set.
-3. If a violation is found:
-   - **Strict Mode**: The save is **BLOCKED**. An error dialog appears explaining the violation.
-   - **Warning Mode**: The save proceeds, but a warning is logged to the Console.
+You can toggle modes directly from the toolbar:
+`Tools > Nexus Graph > Guard > [Toggle Strict Mode]`
 
-### Configuring SaveGuard
-You can toggle features via the menu:
-- `Tools > Nexus Graph > Guard > Toggle Save Guard`: Enable/Disable the hook entirely.
-- `Tools > Nexus Graph > Guard > Toggle Strict Mode`: Switch between Blocking (Strict) and Warning modes.
+### Rule Examples
+| Source | Target | Reason |
+| :--- | :--- | :--- |
+| `.*Core.*` | `.*UI.*` | **Separation of Concerns**. Core logic should be testable without UI. |
+| `.*` | `.*Resources.*` | **Memory Safety**. Prevents usage of the inefficient Resources folder. |
+| `.*Game.*` | `.*Editor.*` | **Build Safety**. Ensures no editor-only scripts leak into runtime code. |
 
-> **Note:** SaveGuard is optimized for performance and performs a local check on the saved assets rather than a full project scan.
+## Passive Validation
+You can also run a full project audit at any time:
+1. Open the Graph Window.
+2. Click **Check Rules**.
+3. Receive a detailed report of all 100+ violations in legacy projects.

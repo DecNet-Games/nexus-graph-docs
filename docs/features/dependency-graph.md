@@ -4,37 +4,38 @@ title: Dependency Graph
 parent: Features
 ---
 
-# Dependency Graph
+# 🕸️ Dependency Graph
 
-The Dependency Graph is the visual heart of Nexus Graph. It provides a node-based view of how your project's assets relate to one another.
+The Dependency Graph is not just a pretty picture—it's an X-Ray for your project.
 
-## What is tracked?
-The scanner analyzes:
-1. **Assemblies**: `.asmdef` files and their references.
-2. **Scripts**: C# `MonoBehaviour`, `ScriptableObject`, and plain classes.
-3. **Assets**: Scenes, Prefabs, Materials, Shaders, and Textures.
-4. **Addressables**: If installed, Addressable assets are specially marked.
+## Deep Scan Technology
+Nexus Graph goes deeper than Unity's built-in "Select Dependencies".
 
-## The Visualization
-The graph helps you spot specific patterns:
-- **Spaghetti Code**: A messy web of connections indicating high coupling.
-- **Orphans**: Isolated nodes with no connections (potentially unused).
-- **Hubs**: Nodes with many incoming connections (High "Fan-In"), which are critical to the system.
+### 1. Reflection Analysis
+We scan your C# `MonoBehaviours` using **System.Reflection**. 
+- **Private Fields**: Found.
+- **Lists/Arrays**: Found.
+- **Properties**: Found.
+Even if you don't drag-and-drop the reference in the Inspector, if your code types it, we track it.
 
-### Interaction
-- **Isolate Chain**: Right-click any node and select "Isolate Dependency Chain" to hide everything except the selected node and its direct dependencies/users. This is useful for focusing on a specific subsystem.
-- **Reset**: Context menu -> "Reset Isolation" to view the full graph.
+### 2. Smart Caching
+Scanning 100,000 assets is slow. Nexus Graph uses **Differential Hashing**:
+- We store a hash of every file's dependencies.
+- On Scan, we only re-process files that have changed.
+- **Result**: Sub-second refresh times for massive projects.
 
-## Heatmap Mode
-Toggle the **Heatmap** from the toolbar to visualize "Asset Weight".
-- **Thick Borders**: Indicate high usage (Many other assets depend on this).
-- **Yellow Color**: Indicates "Hot" assets (referenced by >10 other assets).
-These assets are risky to change because breaking them affects many parts of your project.
+## Visual Diagnostics
 
-## Finding Unused Assets
-Nexus Graph can help identify junk in your project.
-1. The tool calculates which assets have **0 references** (Fan-In = 0).
-2. It filters out "Roots" (like Scenes, Addressables, and Resources which are implicitly used).
-3. Any remaining unreferenced assets are likely unused.
+### Heatmaps (The "Impact" Metric)
+Click **Toggle Heatmap** to see the weight of your project.
+- **Thick/Yellow Borders**: These nodes are "High Impact" (High Fan-In).
+- **Why it matters**: If you change a High Impact script, you trigger recompilation for *active* dependents. If you change a High Impact prefab, you risk breaking hundreds of instances.
 
-*The tool provides an option to move these assets to a `_Unused_Junk` folder for safe verification before deletion.*
+### Cycle Detection (Red Borders)
+Circular dependencies (`A -> B -> A`) are the silent killers of serialization depth and memory cleanup. 
+Nexus Graph highlights these chains in **Red** instantly.
+
+### Isolation Mode
+Working on a specific subsystem? 
+**Right-Click -> Isolate Dependency Chain**.
+Focus *only* on the `InventorySystem` and ignore the rest of the noise.

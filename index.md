@@ -1,40 +1,56 @@
 ---
 layout: default
-title: Getting Started
+title: Home
 nav_order: 1
+has_children: false
 ---
 
-# Getting Started
+# Nexus Graph: Professional Architecture Guard
 
-Nexus Graph is an **Architecture Guard** for your Unity project. Unlike standard reference finders, it focuses on the *structure* of your project, helping you enforce clean architecture and prevent "spaghetti code".
+**Nexus Graph** is the premier tool for Unity developers who demand architectural integrity and optimized builds. It combines real-time dependency analysis with active protection mechanisms to prevent "spaghetti code" before it enters your repository.
 
-## Core Concepts
+<div class="code-example" markdown="1">
+**Quick Navigation**
+*   [**Installation**](./docs/installation.html)
+*   [**Getting Started**](./docs/getting-started.html)
+*   [**Features Overview**](./docs/features/index.html)
+</div>
 
-### 1. The Graph
-Everything in your project is a **Node**.
-- **Scripts**: C# logic.
-- **Assets**: Scenes, Prefabs, Data.
-- **Edges**: The dependencies between them (A uses B).
+---
 
-### 2. The Rules
-You define what is "Legal".
-- *Good*: UI depends on GameLogic.
-- *Bad*: GameLogic depends on UI.
+## The Toolkit
+Nexus Graph is a comprehensive suite of four professional analysis tools:
 
-### 3. The Guard
-The tool actively protects your project:
-- **Visualizer**: Shows you the mess.
-- **SaveGuard**: Stops you from making it worse.
-- **CI/CD Runner**: Stops the team from breaking the build.
+### 1. [Dependency Graph](./docs/features/dependency-graph.html)
+The core "X-Ray" for your project. Visualize relationships between Scripts, Prefabs, and Assets. identify specific "High Impact" assets that cause tight coupling and recompilation delays.
 
-## Workflow Overview
+### 2. [Build Size Treemap](./docs/features/build-size-treemap.html)
+A visual disk usage analyzer (WinDirStat style) specifically for Unity assets. Instantly locate the largest assets contributing to your build size, often identifying 4K textures hidden deep within nested prefabs.
 
-1. **Visualize**: Launch the graph to see your current architecture.
-2. **Analyze**: Use "Heatmaps" and "Cycle Detection" to find hot spots.
-3. **Protect**: Enable "SaveGuard" to prevent future violations.
-4. **Automate**: Set up the **Headless Runner** on your build machine (Jenkins/GitHub Actions).
+### 3. [Duplicate Asset Finder](./docs/features/duplicate-finder.html)
+A deep-scan utility that uses MD5 binary hashing to identify identical files, even if they have different names (e.g., `Texture.png` and `Texture_Copy.png`). Essential for reducing build size redundancy.
 
-## Next Steps
-- [Installation](./docs/installation.html)
-- [Quick Start Guide](./docs/quick-start.html)
-- [Architecture Guard Features](./docs/features/architecture-guard.html)
+### 4. [Dependency Detective](./docs/features/dependency-detective.html)
+The forensic tool for asset management. Ask "Why is this loaded?", and the Detective finds the shortest dependency chain from a Root (Scene/Resources) to the target asset.
+
+---
+
+## Active Protection
+
+### [Architecture Guard](./docs/features/architecture-guard.html)
+Nexus Graph operates as a background service using **SaveGuard** technology.
+*   **Strict Mode**: Blocks the saving of assets that introduce circular dependencies (`A -> B -> A`) or violate defined architectural rules.
+*   **Zero-Overhead**: Runs locally on the asset being modified, ensuring no editor slowdown.
+
+---
+
+## Guides & Workflows
+
+*   [**Mobile Optimization**](./docs/workflows/mobile-projects.html): Strategies for reducing memory footprint.
+*   [**Large Scale Projects**](./docs/workflows/large-projects.html): Headless CI/CD implementation for enterprise teams.
+*   [**FAQ**](./docs/faq.html): Frequently asked questions.
+
+---
+
+## Support
+For enterprise support or bug reports, please visit our [GitHub Repository](https://github.com/AnshSinghRajput099/Nexus-Graph---Unity-Architecture-Guard).
